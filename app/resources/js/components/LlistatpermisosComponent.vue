@@ -190,10 +190,8 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 // Extraer path limpio de cualquier formato
                 let arxiu_path = "";
                 if (typeof d === "object" && d !== null) {
-                    // Si es objeto, extraer path directamente
                     arxiu_path = d.path || d.file || String(d);
                 } else if (typeof d === "string") {
-                    // Si es string, intentar parsear JSON
                     try {
                         const parsed = JSON.parse(d);
                         arxiu_path = parsed.path || parsed.file || d;
@@ -205,18 +203,13 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 }
                 // Normalizar barras (Windows -> Linux, eliminar dobles)
                 arxiu_path = String(arxiu_path).replace(/\\/g, "/").replace(/\/\/+/g, "/");
-                let url="download_permis";
-                let params={
-                    "arxiu": arxiu_path
-                }
+                let url = "download_permis?arxiu=" + encodeURIComponent(arxiu_path);
                 axios(
                     {
                         url: url,
-                        method: 'POST',
+                        method: 'GET',
                         responseType: 'blob',
-                        params: params
                     }
-                )
                 .then(response => {
                     console.log("Descarga exitosa", response);
                     if (!(response.data instanceof Blob) || response.data.size === 0) {
