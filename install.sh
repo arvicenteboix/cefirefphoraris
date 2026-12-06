@@ -116,16 +116,16 @@ instalar_dependencias() {
             if ! command -v docker >/dev/null 2>&1; then
                 log_info "Actualizando índice de paquetes apt..."
                 sudo apt-get update -y
-                log_info "Instalando docker.io, docker-compose-plugin y git..."
-                sudo apt-get install -y docker.io docker-compose-plugin git
+                log_info "Instalando docker.io, docker-compose y git..."
+                sudo apt-get install -y docker.io docker-compose git
             else
                 log_warn "Docker ya está instalado, se omite."
             fi
             ;;
         dnf)
             if ! command -v docker >/dev/null 2>&1; then
-                log_info "Instalando docker, docker-compose-plugin y git..."
-                sudo dnf install -y docker docker-compose-plugin git
+                log_info "Instalando docker, docker-compose y git..."
+                sudo dnf install -y docker docker-compose git
             else
                 log_warn "Docker ya está instalado, se omite."
             fi
