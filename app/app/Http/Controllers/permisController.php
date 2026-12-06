@@ -156,7 +156,7 @@ class permisController extends Controller
     {
         // Normalizar path: reemplazar barras invertidas de Windows por barras normales
         $arxiu = str_replace('\\', '/', $request->arxiu);
-        $path = storage_path("app/{$arxiu}");
+        $path = storage_path($arxiu);
 
         if (!file_exists($path)) {
             abort(404, "Archivo no encontrado: " . $path);
