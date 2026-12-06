@@ -103,7 +103,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
             // Filtra els resultats
             filterResults() {
                 this.results = this.users.filter((item => item.name.toLowerCase() == this.busca_ass.toLowerCase()));
-                if (this.results[0] !== undefined){
+                if (this.results && this.results[0] !== undefined){
                     this.completa();
                 }
             },
@@ -115,7 +115,8 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 })
                 .catch(err => {
                     this.$toast.error(err.message);
-                    console.error(err);\n                            this.permisos = [];
+                    console.error(err);
+                            this.permisos = [];
                 })
             },
             // Quan es canvia la data es mira si s'han d'actualtizar els resultats
@@ -143,7 +144,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                             console.log(res)
                         })
                         .catch(err => {
-                            this.$toast.error(err.response.data.message);
+                            this.$toast.error(err.response?.data?.message || err.message);
                         })
                     }
             },
@@ -157,7 +158,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                         console.log(res)
                     })
                     .catch(err => {
-                        this.$toast.error(err.response.data.message);
+                        this.$toast.error(err.response?.data?.message || err.message);
                     })
             },
             // Si no hi cap data seleccionada es busca tots els permisos del curs
@@ -205,7 +206,8 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 })
                 .catch(err => {
                     this.$toast.error("Error: Pareix que no ha pujat el permís");
-                    console.error(err);\n                            this.permisos = [];
+                    console.error(err);
+                            this.permisos = [];
                 })
             },
         },
@@ -244,5 +246,10 @@ import { ca } from "vuejs-datepicker/dist/locale";
         grid-area: Nom
         overflow: auto
 </style>
+
+
+
+
+
 
 

@@ -42,10 +42,8 @@ class permisController extends Controller
      */
     public function store(Request $request)
     {
-        //
-
-        if (strtotime($request->inici) > strtotime($request->fi)){
-            abort(413,"Mmmm, estàs fent coses molt rares.");
+        if (strtotime($request->inici) > strtotime($request->fi)) {
+            abort(413, "Mmmm, estàs fent coses molt rares.");
         }
 
         $dat = new permis();
@@ -54,7 +52,7 @@ class permisController extends Controller
         $dat->fi = $request->fi;
         $dat->user_id = auth()->id();
         $dat->motiu = $request->motiu;
-        $dat->arxiu= $request->arxiu;
+        $dat->arxiu = $request->arxiu ?? null;
         $dat->save();
         return $dat->toArray();
     }
@@ -67,20 +65,26 @@ class permisController extends Controller
      */
     public function permis_desde(Request $request)
     {
-        //
-        $per = permis::where('user_id','=',$request->id)->whereBetween('data', [$request->desde, $request->fins])->get();
-        if ($per->isEmpty()){
-            abort(403,"No hi ha resultats");
-        } else {
-            $ret = array();
-            foreach ($per as $el) {
-                $item=array("id"=>$el->id, "name"=>$el->user['name'], "data"=>$el->data, "inici"=>$el->inici, "fi"=>$el->fi, "motiu"=>$el->motiu, "arxiu"=>$el->arxiu);
-                array_push($ret, $item);
-            }
-            return $ret;
-        }
+        $per = permis::where('user_id', '=', $request->id)
+            ->whereBetween('data', [$request->desde, $request->fins])
+            ->get();
 
+        $ret = array();
+        foreach ($per as $el) {
+            $item = array(
+                "id" => $el->id,
+                "name" => $el->user['name'] ?? '',
+                "data" => $el->data,
+                "inici" => $el->inici,
+                "fi" => $el->fi,
+                "motiu" => $el->motiu,
+                "arxiu" => $el->arxiu,
+            );
+            array_push($ret, $item);
+        }
+        return $ret;
     }
+
     /**
      * Busca tots els permisos del sistema que no tinguen l'arxiu pujat
      *
@@ -89,19 +93,22 @@ class permisController extends Controller
      */
     public function permis_sense_arxiu(Request $request)
     {
-        //
-        $per = permis::where('arxiu','=',null)->get();
-        if ($per->isEmpty()){
-            abort(403,"No hi ha resultats");
-        } else {
-            $ret = array();
-            foreach ($per as $el) {
-                $item=array("id"=>$el->id, "name"=>$el->user['name'], "data"=>$el->data, "inici"=>$el->inici, "fi"=>$el->fi, "motiu"=>$el->motiu, "arxiu"=>$el->arxiu);
-                array_push($ret, $item);
-            }
-            return $ret;
-        }
+        $per = permis::whereNull('arxiu')->get();
 
+        $ret = array();
+        foreach ($per as $el) {
+            $item = array(
+                "id" => $el->id,
+                "name" => $el->user['name'] ?? '',
+                "data" => $el->data,
+                "inici" => $el->inici,
+                "fi" => $el->fi,
+                "motiu" => $el->motiu,
+                "arxiu" => $el->arxiu,
+            );
+            array_push($ret, $item);
+        }
+        return $ret;
     }
     /**
      * Elimina l'element  del recurs de la base de dades
@@ -117,33 +124,42 @@ class permisController extends Controller
     /**
      * Puja l'arxiu del permís
      *
-     * @param  \App\Models\permis  $permis
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function upload(Request $request)
     {
-        //
         $validator = Validator::make($request->all(), [
-            'arxiu' => 'required|mimes:pdf|max:10024'
+            'arxiu' => 'required|mimes:pdf|max:10240'
         ]);
 
         if ($validator->fails()) {
-            abort(404,"L'arxiu no és pdf");
-        } else {
-            $arxiu=$request->file('arxiu')->store('arxius');
-            return $arxiu;
+            return response()->json(['error' => 'El archivo debe ser PDF y menor a 10MB'], 422);
         }
+
+        $path = $request->file('arxiu')->store('arxius');
+
+        return response()->json(['path' => $path]);
     }
+
     /**
      * Descarrega l'arxiu demanat
      *
-     * @param  \App\Models\permis  $permis
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function download(Request $request)
     {
-        $arx = response()->download(storage_path("app/".$request->arxiu), 'permis.pdf', [], 'inline');
-        return $arx;
+        $path = storage_path("app/{$request->arxiu}");
+
+        if (!file_exists($path)) {
+            abort(404, "Archivo no encontrado");
+        }
+
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="permis.pdf"',
+        ]);
     }
 
     public function permisllarg(Request $request){

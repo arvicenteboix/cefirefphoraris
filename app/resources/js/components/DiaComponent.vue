@@ -446,10 +446,12 @@ export default {
                         bar.value = e.loaded;
                     },
                     completeAll: function () {
-                        arxiu_p=arguments[0].response;
-                        console.log('completeAll', arguments[0].response);
+                        const response = arguments[0].response;
+                        const path = response && response.path ? response.path : response;
+                        arxiu_p = path;
+                        console.log('completeAll', path);
                         console.log(self.id);
-                        self.guarda_arxiu_pujat(arxiu_p);
+                        self.guarda_arxiu_pujat(path);
                         setTimeout(function () {
                             bar.setAttribute('hidden', 'hidden');
                         }, 1000);
