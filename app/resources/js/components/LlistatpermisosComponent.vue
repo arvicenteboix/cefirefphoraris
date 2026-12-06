@@ -187,23 +187,27 @@ import { ca } from "vuejs-datepicker/dist/locale";
                     this.$toast.error("No hay archivo para descargar");
                     return;
                 }
-        // Si d es un objeto, extraer la propiedad path
-        let arxiu_path = d;
-        if (typeof d === "object" && d !== null && d.path) {
-            arxiu_path = d.path;
-        } else if (typeof d === "string") {
-            try {
-                const parsed = JSON.parse(d);
-                if (parsed && parsed.path) {
-                    arxiu_path = parsed.path;
+                // Extraer path limpio de cualquier formato
+                let arxiu_path = "";
+                if (typeof d === "object" && d !== null) {
+                    // Si es objeto, extraer path directamente
+                    arxiu_path = d.path || d.file || String(d);
+                } else if (typeof d === "string") {
+                    // Si es string, intentar parsear JSON
+                    try {
+                        const parsed = JSON.parse(d);
+                        arxiu_path = parsed.path || parsed.file || d;
+                    } catch (e) {
+                        arxiu_path = d;
+                    }
+                } else {
+                    arxiu_path = String(d || "");
                 }
-            } catch (e) {}
-        }
-        // Normalizar barras invertidas de Windows
-        arxiu_path = arxiu_path.replace(/\\\\/g, "/");
-        let url="download_permis";
-        let params={
-            "arxiu": arxiu_path
+                // Normalizar barras (Windows -> Linux, eliminar dobles)
+                arxiu_path = String(arxiu_path).replace(/\\/g, "/").replace(/\/\/+/g, "/");
+                let url="download_permis";
+                let params={
+                    "arxiu": arxiu_path
                 }
                 axios(
                     {
