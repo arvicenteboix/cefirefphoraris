@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Validator;
 use App\Models\permis;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class permisController extends Controller
         $ret = array();
         $els = permis::whereMonth('data', '=', date($mes))->whereYear('data', '=', date($any))->get();
         foreach ($els as $el) {
-            $item=array("id"=>$el->id, "name"=>$el->user['name'], "data"=>$el->data, "inici"=>$el->inici, "fi"=>$el->fi, "motiu"=>$el->motiu);
+            $item = array("id" => $el->id, "name" => $el->user['name'], "data" => $el->data, "inici" => $el->inici, "fi" => $el->fi, "motiu" => $el->motiu);
             array_push($ret, $item);
         }
         return $ret;
@@ -156,7 +157,7 @@ class permisController extends Controller
     {
         // Obtener el parámetro arxiu (puede venir como string JSON o path directo)
         $arxiu = $request->input('arxiu');
-        
+
         // Si es un string JSON, extraer el path
         if (is_string($arxiu) && str_starts_with(trim($arxiu), '{')) {
             $decoded = json_decode($arxiu, true);
@@ -164,29 +165,33 @@ class permisController extends Controller
                 $arxiu = $decoded['path'];
             }
         }
-        
-        // Normalizar path: reemplazar barras invertidas de Windows por barras normales
-        $arxiu = str_replace('\\', '/', $arxiu);
-        $path = storage_path($arxiu);
 
-        if (!file_exists($path)) {
-            abort(404, "Archivo no encontrado: " . $path);
+        if (!is_string($arxiu) || trim($arxiu) === '') {
+            abort(400, 'Parámetro arxiu inválido.');
         }
 
-        return response()->download($path, 'permis.pdf', [
+        // Normalizar path: reemplazar barras invertidas de Windows por barras normales
+        $arxiu = ltrim(str_replace('\\', '/', trim($arxiu)), '/');
+
+        if (!Storage::disk('local')->exists($arxiu)) {
+            abort(404, 'Archivo no encontrado: ' . $arxiu);
+        }
+
+        return Storage::disk('local')->download($arxiu, 'permis.pdf', [
             'Content-Type' => 'application/pdf',
         ]);
     }
 
-    public function permisllarg(Request $request){
+    public function permisllarg(Request $request)
+    {
         $vac = new VacancesOficialsController();
-        $dates_laborals = $vac->getWorkingDays($request->dia_inici,$request->dia_fi);
-        
+        $dates_laborals = $vac->getWorkingDays($request->dia_inici, $request->dia_fi);
+
         foreach ($dates_laborals as $key => $value) {
             # code...
-            $exist = permis::where('user_id','=',auth()->id())->where('data','=',$value)->count();
-            if ($exist>0){
-                abort(413,"En la data ".$value." ja tens un permís. Revisa les dates.");
+            $exist = permis::where('user_id', '=', auth()->id())->where('data', '=', $value)->count();
+            if ($exist > 0) {
+                abort(413, "En la data " . $value . " ja tens un permís. Revisa les dates.");
             }
         }
         foreach ($dates_laborals as $key => $value) {
@@ -197,16 +202,16 @@ class permisController extends Controller
             $dat->fi = "14:30:00";
             $dat->user_id = auth()->id();
             $dat->motiu = $request->motiu;
-            $dat->arxiu= $request->arxiu;
+            $dat->arxiu = $request->arxiu;
             $dat->save();
-            if ($this->getWeekday($value) == auth()->user()->dia_guardia){
+            if ($this->getWeekday($value) == auth()->user()->dia_guardia) {
                 $dat2 = new permis();
                 $dat2->data = $value;
                 $dat2->inici = "16:00:00";
                 $dat2->fi = "20:00:00";
                 $dat2->user_id = auth()->id();
                 $dat2->motiu = $request->motiu;
-                $dat2->arxiu= $request->arxiu;
+                $dat2->arxiu = $request->arxiu;
                 $dat2->save();
             }
         }
@@ -217,5 +222,4 @@ class permisController extends Controller
     {
         return date('w', strtotime($date));
     }
-
 }
