@@ -139,6 +139,9 @@ class permisController extends Controller
 
         $path = $request->file('arxiu')->store('arxius');
 
+        // Normalizar path: reemplazar barras invertidas de Windows por barras normales
+        $path = str_replace('\\', '/', $path);
+
         // Devolver solo el path del archivo, no un objeto JSON
         return response($path, 200)->header('Content-Type', 'text/plain');
     }
@@ -151,10 +154,12 @@ class permisController extends Controller
      */
     public function download(Request $request)
     {
-        $path = storage_path("app/{$request->arxiu}");
+        // Normalizar path: reemplazar barras invertidas de Windows por barras normales
+        $arxiu = str_replace('\\', '/', $request->arxiu);
+        $path = storage_path("app/{$arxiu}");
 
         if (!file_exists($path)) {
-            abort(404, "Archivo no encontrado");
+            abort(404, "Archivo no encontrado: " . $path);
         }
 
         return response()->download($path, 'permis.pdf', [
