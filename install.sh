@@ -3,9 +3,17 @@
 # install.sh - Script principal de instalación del proyecto CEFIRE FP Horaris
 #
 # Descripción:
-#   Instala en un servidor Linux limpio las dependencias del sistema,
-#   clona Laradock, configura los entornos (.env) y opcionalmente ejecuta
-#   las migraciones de Laravel.
+#   Instala en un servidor Linux dedicado (limpio) las dependencias del
+#   sistema, clona Laradock dentro del mismo directorio del proyecto y
+#   configura los archivos .env. Diseñado para ejecutarse una vez tras
+#   clonar el repositorio CEFIRE en el servidor de destino.
+#
+# Flujo esperado en el servidor destino:
+#   1. Se clona/descarga este repositorio (CEFIRE) en cualquier carpeta.
+#   2. Se ejecuta este script desde esa carpeta.
+#   3. El script clona Laradock dentro de esa misma carpeta (./laradock/).
+#   4. Configura los .env de Laradock y del backend (app/).
+#   5. Opcionalmente ejecuta php artisan migrate.
 #
 # Uso:
 #   chmod +x install.sh
@@ -15,7 +23,7 @@
 #   - Distribución Linux con apt (Debian/Ubuntu), dnf (RHEL/Fedora) o
 #     pacman (Arch Linux).
 #   - Conexión a Internet.
-#   - Usuario con sudo o root.
+#   - Usuario con privilegios sudo o root.
 ###############################################################################
 
 set -euo pipefail
@@ -23,14 +31,15 @@ set -euo pipefail
 # =============================================================================
 # Variables configurables (modificar antes de ejecutar si es necesario)
 # =============================================================================
-PROJECT_DIR="/var/www/cefirefphoraris"
+# Directorio del proyecto: por defecto, el directorio donde se ejecuta el script.
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LARADOCK_REPO="https://github.com/laradock/laradock.git"
 LARADOCK_DIR="${PROJECT_DIR}/laradock"
 
 # Base de datos
 DB_NAME="cefirefphoraris"
 DB_USER="cefire"
-DB_PASSWORD="CHANGE_ME"
+DB_PASSWORD="elvira"
 MYSQL_ROOT_PASSWORD=""
 
 # Aplicación Laravel
@@ -59,21 +68,18 @@ log_error() { echo -e "${RED}[ERROR]${NC} $*" >&2; }
 verificar_prerrequisitos() {
     log_info "Verificando prerrequisitos del sistema..."
 
-    # Comprobar que se ejecuta en Linux
     if [[ "$(uname -s)" != "Linux" ]]; then
         log_error "Este script solo funciona en Linux. Sistema detectado: $(uname -s)"
         exit 1
     fi
     log_ok "Sistema operativo: Linux ($(uname -m))"
 
-    # Comprobar conexión a Internet
     if ! ping -c 1 -W 5 8.8.8.8 >/dev/null 2>&1; then
         log_error "No hay conexión a Internet. Verifique la red y reintente."
         exit 1
     fi
     log_ok "Conexión a Internet: detectada"
 
-    # Comprobar privilegios (root o sudo)
     if [[ "$EUID" -eq 0 ]]; then
         log_ok "Ejecutando como root."
     elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
@@ -82,6 +88,9 @@ verificar_prerrequisitos() {
         log_error "Se requieren privilegios de root o sudo para ejecutar este script."
         exit 1
     fi
+
+    log_info "Directorio del proyecto: ${PROJECT_DIR}"
+    log_info "Directorio de Laradock:  ${LARADOCK_DIR}"
 }
 
 # =============================================================================
@@ -140,29 +149,29 @@ instalar_dependencias() {
             ;;
     esac
 
-    # Añadir usuario actual al grupo docker
     log_info "Añadiendo usuario '$(whoami)' al grupo docker..."
     sudo usermod -aG docker "$(whoami)" || true
     log_ok "Usuario añadido al grupo docker. Cierre sesión y vuelva a entrar, o ejecute 'newgrp docker'."
 
-    # Iniciar y habilitar Docker
     log_info "Iniciando y habilitando el servicio Docker..."
     sudo systemctl enable --now docker 2>/dev/null || sudo service docker start 2>/dev/null || true
     log_ok "Docker está en ejecución."
 }
 
 # =============================================================================
-# 4. Clonar Laradock
+# 4. Clonar Laradock dentro del mismo directorio del proyecto
 # =============================================================================
 clonar_laradock() {
-    log_info "Preparando directorio del proyecto: ${PROJECT_DIR}"
-    sudo mkdir -p "${PROJECT_DIR}"
-    sudo chown -R "$(whoami):$(whoami)" "${PROJECT_DIR}"
+    log_info "Verificando directorio del proyecto: ${PROJECT_DIR}"
+    if [[ ! -d "${PROJECT_DIR}" ]]; then
+        log_error "El directorio del proyecto no existe: ${PROJECT_DIR}"
+        exit 1
+    fi
 
     if [[ -d "${LARADOCK_DIR}" && -d "${LARADOCK_DIR}/.git" ]]; then
         log_warn "Laradock ya existe en ${LARADOCK_DIR}. Se omite la clonación."
     else
-        log_info "Clonando Laradock desde ${LARADOCK_REPO}..."
+        log_info "Clonando Laradock desde ${LARADOCK_REPO} en ${LARADOCK_DIR}..."
         git clone "${LARADOCK_REPO}" "${LARADOCK_DIR}"
         log_ok "Laradock clonado en ${LARADOCK_DIR}"
     fi
@@ -174,7 +183,6 @@ clonar_laradock() {
 configurar_laradock_env() {
     log_info "Configurando archivos .env de Laradock..."
 
-    # Directorios donde copiar .env.example -> .env
     local env_dirs=(
         "${LARADOCK_DIR}"
         "${LARADOCK_DIR}/php-worker"
@@ -243,14 +251,14 @@ escribir_credenciales_env() {
         log_ok "Actualizado ${laradock_env}"
     fi
 
-    # --- .env del proyecto (backend Laravel) ---
+    # --- .env del backend (app/) ---
     local project_env_example="${BACKEND_DIR}/.env.example"
     local project_env="${BACKEND_DIR}/.env"
 
     if [[ -f "$project_env" ]]; then
         log_warn "El archivo .env del proyecto ya existe en ${project_env}. No se sobrescribe."
     elif [[ -f "$project_env_example" ]]; then
-        log_info "Copiando .env.example -> .env del proyecto"
+        log_info "Copiando .env.example -> .env del proyecto en ${project_env}"
         cp "$project_env_example" "$project_env"
 
         if [[ -f "$project_env" ]]; then
@@ -344,4 +352,3 @@ main() {
 }
 
 main "$@"
-

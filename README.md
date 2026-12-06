@@ -27,16 +27,18 @@ sudo ./install.sh
 El script:
 
 1. Verifica que se ejecute en Linux, que haya conexión a Internet y que el usuario tenga privilegios.
-2. Instala **Docker**, **Docker Compose (plugin v2)** y **Git** usando el gestor de paquetes nativo (`apt`, `dnf` o `pacman`).
+2. Instala **Docker**, **Docker Compose** y **Git** usando el gestor de paquetes nativo (`apt`, `dnf` o `pacman`).
 3. Añade el usuario actual al grupo `docker`.
-4. Clona el repositorio oficial [laradock/laradock](https://github.com/laradock/laradock).
+4. Clona el repositorio oficial [laradock/laradock](https://github.com/laradock/laradock) **dentro del mismo directorio del proyecto** (`./laradock/`).
 5. Copia los archivos `.env.example` a `.env` (Laradock y servicios relacionados).
 6. Pide interactivamente la contraseña de root de MySQL/MariaDB (lectura oculta) y la valida.
-7. Crea el `.env` del backend Laravel rellenando `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`.
+7. Crea el `.env` del backend Laravel (`app/.env`) rellenando `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`.
 8. Pregunta si se desea ejecutar `php artisan migrate` (por defecto **No**).
 9. Imprime un resumen con rutas, credenciales (sin la contraseña) y próximos pasos.
 
-> **Nota:** Tras añadir el usuario al grupo `docker`, cierre sesión y vuelva a entrar (o ejecute `newgrp docker`) para aplicar los cambios.
+> **Importante:** Este script se ejecuta desde el directorio donde se clonó el repositorio CEFIRE. Laradock se instala como subdirectorio `laradock/` junto al proyecto, no en `/var/www`.
+>
+> Tras añadir el usuario al grupo `docker`, cierre sesión y vuelva a entrar (o ejecute `newgrp docker`) para aplicar los cambios.
 
 ## Qué hace cada script
 
@@ -51,7 +53,7 @@ Se definen al inicio de `install.sh` y pueden ajustarse antes de ejecutarlo:
 
 | Variable | Descripción | Valor por defecto |
 |----------|-------------|-------------------|
-| `PROJECT_DIR` | Ruta donde se instalará el proyecto | `/var/www/cefirefphoraris` |
+| `PROJECT_DIR` | Ruta donde se instalará el proyecto (por defecto, el directorio donde se ejecuta `install.sh`) | Directorio actual del script |
 | `LARADOCK_REPO` | URL del repositorio de Laradock | `https://github.com/laradock/laradock.git` |
 | `LARADOCK_DIR` | Ruta donde se clona Laradock | `${PROJECT_DIR}/laradock` |
 | `DB_NAME` | Nombre de la base de datos | `cefirefphoraris` |
