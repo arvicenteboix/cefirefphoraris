@@ -210,7 +210,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                         method: 'GET',
                         responseType: 'blob',
                     }
-                .then(response => {
+                ).then(response => {
                     console.log("Descarga exitosa", response);
                     if (!(response.data instanceof Blob) || response.data.size === 0) {
                         this.$toast.error("El archivo descargado está vacío o no es válido");

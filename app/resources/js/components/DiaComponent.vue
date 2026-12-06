@@ -414,7 +414,7 @@ export default {
                 method: 'GET',
                 responseType: 'blob',
             }
-        .then(response => {
+        ).then(response => {
             console.log("Descarga exitosa", response);
             // Verificar que la respuesta sea un blob válido
             if (!(response.data instanceof Blob) || response.data.size === 0) {
