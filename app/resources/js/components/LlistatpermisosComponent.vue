@@ -187,9 +187,23 @@ import { ca } from "vuejs-datepicker/dist/locale";
                     this.$toast.error("No hay archivo para descargar");
                     return;
                 }
-                let url="download_permis";
-                let params={
-                    "arxiu": d
+        // Si d es un objeto, extraer la propiedad path
+        let arxiu_path = d;
+        if (typeof d === "object" && d !== null && d.path) {
+            arxiu_path = d.path;
+        } else if (typeof d === "string") {
+            try {
+                const parsed = JSON.parse(d);
+                if (parsed && parsed.path) {
+                    arxiu_path = parsed.path;
+                }
+            } catch (e) {}
+        }
+        // Normalizar barras invertidas de Windows
+        arxiu_path = arxiu_path.replace(/\\\\/g, "/");
+        let url="download_permis";
+        let params={
+            "arxiu": arxiu_path
                 }
                 axios(
                     {
