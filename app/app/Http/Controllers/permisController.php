@@ -139,7 +139,8 @@ class permisController extends Controller
 
         $path = $request->file('arxiu')->store('arxius');
 
-        return response()->json(['path' => $path]);
+        // Devolver solo el path del archivo, no un objeto JSON
+        return response($path, 200)->header('Content-Type', 'text/plain');
     }
 
     /**
