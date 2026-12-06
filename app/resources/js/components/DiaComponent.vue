@@ -483,6 +483,7 @@ export default {
                     completeAll: function () {
                         var response = arguments[0].response;
                         var path = "";
+                        // Extraer path limpio de cualquier formato de respuesta
                         if (typeof response === "string") {
                             try {
                                 var parsed = JSON.parse(response);
@@ -495,12 +496,20 @@ export default {
                                 path = response.trim();
                             }
                         } else if (typeof response === "object" && response !== null) {
-                            path = response.path || response.file || String(response);
+                            // Si es objeto, extraer la propiedad path o file
+                            path = response.path || response.file || response.url || String(response);
                         } else {
                             path = String(response || "");
                         }
-                        // Normalizar barras invertidas y dobles barras
-                        path = path.replace(/\\\\/g, "/").replace(/\/\/+/g, "/");
+                        // Normalizar barras invertidas de Windows y eliminar dobles barras
+                        path = String(path).replace(/\\/g, "/").replace(/\/\/+/g, "/");
+                        // Asegurar que no haya JSON residual
+                        if (path.startsWith("{")) {
+                            try {
+                                var parsed = JSON.parse(path);
+                                path = parsed.path || parsed.file || path;
+                            } catch (e) {}
+                        }
                         self.arxiu_pujat = path;
                         console.log('completeAll path=', path);
                         console.log(self.id);

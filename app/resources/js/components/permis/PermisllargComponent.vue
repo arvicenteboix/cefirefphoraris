@@ -237,11 +237,19 @@ export default {
               path = response.trim();
             }
           } else if (typeof response === "object" && response !== null) {
-            path = response.path || response.file || String(response);
+            path = response.path || response.file || response.url || String(response);
           } else {
             path = String(response || "");
           }
-          path = path.replace(/\\\\/g, "/").replace(/\/\/+/g, "/");
+          // Normalizar barras invertidas y dobles barras
+          path = String(path).replace(/\\/g, "/").replace(/\/\/+/g, "/");
+          // Asegurar que no haya JSON residual
+          if (path.startsWith("{")) {
+            try {
+              var parsed = JSON.parse(path);
+              path = parsed.path || parsed.file || path;
+            } catch (e) {}
+          }
           self.arxiu_pujat = path;
           console.log("completeAll path=", path);
           console.log(self.id);
