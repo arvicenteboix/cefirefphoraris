@@ -418,8 +418,7 @@ export default {
      * Pujada de l'arxiu del permís
      */
     obre_permis(){
-            self=this;
-            var arxiu_p;
+            const self = this;
             this.id = this._uid;
             var bar = document.getElementById('js-progressbar');
             UIkit.upload('#upload'+this.id, {
@@ -447,11 +446,10 @@ export default {
                     },
                     completeAll: function () {
                         const response = arguments[0].response;
-                        const path = response && response.path ? response.path : response;
-                        arxiu_p = path;
+                        const path = response && response.path ? response.path : (response || '');
+                        self.arxiu_pujat = path;
                         console.log('completeAll', path);
                         console.log(self.id);
-                        self.guarda_arxiu_pujat(path);
                         setTimeout(function () {
                             bar.setAttribute('hidden', 'hidden');
                         }, 1000);
@@ -462,7 +460,7 @@ export default {
         UIkit.modal('#permis-modal'+this._uid).show();
     },
     guarda_arxiu_pujat(a){
-        this.arxiu_pujat=a;
+        this.arxiu_pujat = a || '';
     },
     get_nom_dia() {
         this.nom_dia = this.dies[this.data.getDay()]
@@ -665,6 +663,11 @@ export default {
         inici="16:00:00";
         fi="20:00:00";
       }
+      // Validar que para permis se haya subido un archivo
+      if (desti=="permis" && (!this.arxiu_pujat || this.arxiu_pujat === "")) {
+        this.$toast.error("Cal pujar un justificant per al permís");
+        return;
+      }
       if (desti=="compensa"){
         var params = {
             data: data_db(this.data),
@@ -692,18 +695,20 @@ export default {
         .post(desti, params)
         .then((res) => {
           console.log(res);
-          if (Object.keys(this[desti]).length !== 0) {
-            this[desti].push(res.data);
-          } else {
-            this[desti] = [res.data];
-          }
-          if (res.data['msg'] !== null){
-              this.$toast.error(res.data['msg']);
+          if (res && res.data) {
+            if (Object.keys(this[desti] || []).length !== 0) {
+              this[desti].push(res.data);
+            } else {
+              this[desti] = [res.data];
+            }
+            if (res.data.msg !== null && res.data.msg !== undefined){
+                this.$toast.error(res.data.msg);
+            }
           }
         })
         .catch((err) => {
           console.error(err);
-          this.$toast.error(err.response.data.message);
+          this.$toast.error(err.response?.data?.message || err.message);
         });
       this[varNom] = "";
       this.arxiu_pujat="";

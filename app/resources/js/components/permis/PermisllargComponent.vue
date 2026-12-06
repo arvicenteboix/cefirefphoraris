@@ -191,8 +191,7 @@ export default {
       }
     },
     mostra_modal() {
-      self = this;
-      var arxiu_p;
+      const self = this;
       this.id = this._uid;
       var bar = document.getElementById("js-progressbar");
       UIkit.upload("#upload" + this.id, {
@@ -224,11 +223,10 @@ export default {
         },
         completeAll: function () {
           const response = arguments[0].response;
-          const path = response && response.path ? response.path : response;
-          arxiu_p = path;
+          const path = response && response.path ? response.path : (response || '');
+          self.arxiu_pujat = path;
           console.log("completeAll", path);
           console.log(self.id);
-          self.guarda_arxiu_pujat(path);
           setTimeout(function () {
             bar.setAttribute("hidden", "hidden");
           }, 1000);
@@ -247,7 +245,7 @@ export default {
       }
     },
     guarda_arxiu_pujat(a) {
-      this.arxiu_pujat = a;
+      this.arxiu_pujat = a || '';
     },
   },
   mounted() {
