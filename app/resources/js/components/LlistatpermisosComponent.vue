@@ -54,7 +54,7 @@
         name="fade" is="transition-group"
         data-uk-grid
       >
-            <div class="element_permis uk-margin-small-right" v-for="permis in permisos" :key="permis.id">
+            <div class="element_permis uk-margin-small-right" v-for="(permis, index) in (permisos || [])" :key="permis.id || index">
                 <div class="file">
                     <span @click="mira_arxiu(permis.arxiu)"><i :class='permis.arxiu !== null? "fas fa-file-pdf fa-6x" : "fas fa-exclamation-circle fa-6x uk-text-danger"'></i></span>
                 </div>
@@ -91,7 +91,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 ca: ca,
                 desde: '0000-00-00',
                 fins: '0000-00-00',
-                permisos: {},
+                permisos: [],
                 results: [],
                 arxiu: null
             };
