@@ -72,7 +72,7 @@
       <div id="principal" class="principal" :style="vac_oficials == 1? 'background: #ededf4;' : ''">
         <transition-group name="list-complete" tag="div">
           <div
-            v-for="cef in cefire"
+            v-for="cef in (cefire || [])"
             class="s-cefire list-complete-item"
             :key="'c'+ act + cef.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -84,7 +84,7 @@
           </div>
 
           <div
-            v-for="com in compensa"
+            v-for="com in (compensa || [])"
             class="s-compensa list-complete-item"
             :key="'com' + com.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -97,7 +97,7 @@
           </div>
 
           <div
-            v-for="cur in curs"
+            v-for="cur in (curs || [])"
             class="s-curs list-complete-item"
             :key="'cur' + cur.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -107,7 +107,7 @@
             <span @click="borra_par('curs', cur.id)" class="cerrar" />
           </div>
           <div
-            v-for="vis in visita"
+            v-for="vis in (visita || [])"
             class="s-visita list-complete-item"
             :key="'vis' + vis.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -117,7 +117,7 @@
             <span @click="borra_par('visita', vis.id)" class="cerrar" />
           </div>
           <div
-            v-for="gua in guardia"
+            v-for="gua in (guardia || [])"
             class="s-guardia list-complete-item"
             :key="'gua' + gua.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -127,7 +127,7 @@
             <span @click="borra_par('guardia', gua.id)" class="cerrar" />
           </div>
           <div
-            v-for="inc in incidencies"
+            v-for="inc in (incidencies || [])"
             class="s-incidencia list-complete-item"
             :key="'inc' + inc.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -137,7 +137,7 @@
             <span @click="borra_par('incidencies', inc.id)" class="cerrar" />
           </div>
           <div
-            v-for="perm in permis"
+            v-for="perm in (permis || [])"
             class="s-permis list-complete-item"
             :key="'perm' + perm.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
@@ -348,13 +348,13 @@ export default {
     return {
       id_user: null,
       id: null,
-      compensa: {},
-      cefire: {},
-      curs: {},
-      visita: {},
-      guardia: {},
-      incidencies: {},
-      permis: {},
+      compensa: [],
+      cefire: [],
+      curs: [],
+      visita: [],
+      guardia: [],
+      incidencies: [],
+      permis: [],
       curs_i: "",
       compensa_i: "",
       visita_i: "",
@@ -546,13 +546,13 @@ export default {
         .get("dia_tot/"+data_db(this.data)+"/"+this.mati) ///dia_cefire/{dia}/{mati}
         .then((res) => {
           console.log(res.data);
-          this["cefire"] = res.data["cefire"];
-          this["compensa"] = res.data["compensa"];
-          this["curs"] = res.data["curs"];
-          this["visita"] = res.data["visita"];
-          this["guardia"] = res.data["guardia"];
-          this["incidencies"] = res.data["incidencies"];
-          this["permis"] = res.data["permis"];
+          this["cefire"] = res.data["cefire"] || [];
+          this["compensa"] = res.data["compensa"] || [];
+          this["curs"] = res.data["curs"] || [];
+          this["visita"] = res.data["visita"] || [];
+          this["guardia"] = res.data["guardia"] || [];
+          this["incidencies"] = res.data["incidencies"] || [];
+          this["permis"] = res.data["permis"] || [];
           this["vac_oficials"] = res.data["vac_oficials"];
            // this.get_de_bd("cefire");
      // this.get_de_bd();
