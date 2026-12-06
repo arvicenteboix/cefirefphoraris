@@ -156,9 +156,8 @@ class permisController extends Controller
             abort(404, "Archivo no encontrado");
         }
 
-        return response()->file($path, [
+        return response()->download($path, 'permis.pdf', [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="permis.pdf"',
         ]);
     }
 

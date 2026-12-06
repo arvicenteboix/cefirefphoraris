@@ -385,9 +385,12 @@ export default {
         VueTimepicker
   },
   methods: {
-    // Mètode per a descarregar el arxiu, es reb com un objecte binari de grans dimensions (blob) per a reconstrueix i permet descarregar-se. D'aquesta
-    // manera l'arxiu no té cap enllaç per a poder-se descarregar.
+    // Mètode per a descarregar el arxiu, es reb com un objecte binari de grans dimensions (blob) per a reconstruir i permet descarregar-se.
     mira_arxiu(d){
+        if (!d) {
+            this.$toast.error("No hay archivo para descargar");
+            return;
+        }
         let url="download_permis";
         let params={
             "arxiu": d
@@ -396,22 +399,37 @@ export default {
             {
                 url: url,
                 method: 'POST',
-                responseType: 'blob', // important
+                responseType: 'blob', // important per a rebre arxius
                 params: params
             }
-            )
+        )
         .then(response => {
-            console.log(response);
+            console.log("Descarga exitosa", response);
+            // Verificar que la respuesta sea un blob válido
+            if (!(response.data instanceof Blob) || response.data.size === 0) {
+                this.$toast.error("El archivo descargado está vacío o no es válido");
+                return;
+            }
             var blob = new Blob([response.data], { type: 'application/pdf' });
-            var url = window.URL.createObjectURL(blob);
+            var downloadUrl = window.URL.createObjectURL(blob);
             var link = document.createElement('a');
-            link.href = url;
-            link.download = 'permis.pdf'
+            link.href = downloadUrl;
+            link.download = 'permis.pdf';
+            document.body.appendChild(link);
             link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(downloadUrl);
         })
         .catch(err => {
-            this.$toast.error("Error: Pareix que no s'ha pujat el permís");
-            console.error(err);
+            console.error("Error descargando archivo", err);
+            // Si el servidor devolvió un error JSON en lugar de un archivo
+            if (err.response && err.response.data && err.response.data.message) {
+                this.$toast.error("Error: " + err.response.data.message);
+            } else if (err.response && err.response.status === 404) {
+                this.$toast.error("Error: El archivo no se encuentra en el servidor");
+            } else {
+                this.$toast.error("Error al descargar el archivo");
+            }
         })
     },
     /**

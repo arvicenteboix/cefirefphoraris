@@ -183,6 +183,10 @@ import { ca } from "vuejs-datepicker/dist/locale";
             },
             // Descarrega l'arxiu amb el nom permis.pdf
             mira_arxiu(d){
+                if (!d) {
+                    this.$toast.error("No hay archivo para descargar");
+                    return;
+                }
                 let url="download_permis";
                 let params={
                     "arxiu": d
@@ -191,23 +195,35 @@ import { ca } from "vuejs-datepicker/dist/locale";
                     {
                         url: url,
                         method: 'POST',
-                        responseType: 'blob', // important per a rebre arxius
+                        responseType: 'blob',
                         params: params
                     }
-                    )
+                )
                 .then(response => {
-                    console.log(response);
+                    console.log("Descarga exitosa", response);
+                    if (!(response.data instanceof Blob) || response.data.size === 0) {
+                        this.$toast.error("El archivo descargado está vacío o no es válido");
+                        return;
+                    }
                     var blob = new Blob([response.data], { type: 'application/pdf' });
-                    var url = window.URL.createObjectURL(blob);
+                    var downloadUrl = window.URL.createObjectURL(blob);
                     var link = document.createElement('a');
-                    link.href = url;
-                    link.download = 'permis.pdf'
+                    link.href = downloadUrl;
+                    link.download = 'permis.pdf';
+                    document.body.appendChild(link);
                     link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(downloadUrl);
                 })
                 .catch(err => {
-                    this.$toast.error("Error: Pareix que no ha pujat el permís");
-                    console.error(err);
-                            this.permisos = [];
+                    console.error("Error descargando archivo", err);
+                    if (err.response && err.response.data && err.response.data.message) {
+                        this.$toast.error("Error: " + err.response.data.message);
+                    } else if (err.response && err.response.status === 404) {
+                        this.$toast.error("Error: El archivo no se encuentra en el servidor");
+                    } else {
+                        this.$toast.error("Error al descargar el archivo");
+                    }
                 })
             },
         },
