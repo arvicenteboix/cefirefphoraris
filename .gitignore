@@ -2,6 +2,7 @@
 /public/build
 /vendor
 /storage/*.key
+/app/storage/arxius/
 .env
 .env.*
 .phpunit.result.cache

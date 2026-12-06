@@ -138,7 +138,8 @@ class permisController extends Controller
             return response()->json(['error' => 'El archivo debe ser PDF y menor a 10MB'], 422);
         }
 
-        $path = $request->file('arxiu')->store('arxius');
+        // storePublicly guarda en storage/app/arxius/ sin prefijo private/
+        $path = $request->file('arxiu')->storePublicly('arxius');
 
         // Normalizar path: reemplazar barras invertidas de Windows por barras normales
         $path = str_replace('\\', '/', $path);
@@ -157,7 +158,7 @@ class permisController extends Controller
     {
         // Obtener el parámetro arxiu (puede venir como string JSON o path directo)
         $arxiu = $request->input('arxiu');
-
+        
         // Si es un string JSON, extraer el path
         if (is_string($arxiu) && str_starts_with(trim($arxiu), '{')) {
             $decoded = json_decode($arxiu, true);
@@ -165,18 +166,18 @@ class permisController extends Controller
                 $arxiu = $decoded['path'];
             }
         }
-
+        
         if (!is_string($arxiu) || trim($arxiu) === '') {
             abort(400, 'Parámetro arxiu inválido.');
         }
-
+        
         // Normalizar path: reemplazar barras invertidas de Windows por barras normales
         $arxiu = ltrim(str_replace('\\', '/', trim($arxiu)), '/');
-
+        
         if (!Storage::disk('local')->exists($arxiu)) {
             abort(404, 'Archivo no encontrado: ' . $arxiu);
         }
-
+        
         return Storage::disk('local')->download($arxiu, 'permis.pdf', [
             'Content-Type' => 'application/pdf',
         ]);
