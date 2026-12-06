@@ -115,7 +115,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 })
                 .catch(err => {
                     this.$toast.error(err.message);
-                    console.error(err);
+                    console.error(err);\n                            this.permisos = [];
                 })
             },
             // Quan es canvia la data es mira si s'han d'actualtizar els resultats
@@ -129,7 +129,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
             // Petició per a demanar tots els permisos
             agafa_dades_permisos () {
                 //this.busca_ass="";
-                if (this.results[0]['id'] !== undefined)
+                if (this.results && this.results[0] && this.results[0]['id'] !== undefined)
                     {
                         let url = "permis_desde";
                         let params = {
@@ -139,7 +139,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                         }
                         axios.post(url,params)
                         .then(res => {
-                            this.permisos = res.data;
+                            if (res && res.data) { this.permisos = Array.isArray(res.data) ? res.data : []; } else { this.permisos = []; }
                             console.log(res)
                         })
                         .catch(err => {
@@ -153,7 +153,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                     let url = "permis_sense_arxiu";
                     axios.post(url)
                     .then(res => {
-                        this.permisos = res.data;
+                        if (res && res.data) { this.permisos = Array.isArray(res.data) ? res.data : []; } else { this.permisos = []; }
                         console.log(res)
                     })
                     .catch(err => {
@@ -205,7 +205,7 @@ import { ca } from "vuejs-datepicker/dist/locale";
                 })
                 .catch(err => {
                     this.$toast.error("Error: Pareix que no ha pujat el permís");
-                    console.error(err);
+                    console.error(err);\n                            this.permisos = [];
                 })
             },
         },
@@ -244,3 +244,5 @@ import { ca } from "vuejs-datepicker/dist/locale";
         grid-area: Nom
         overflow: auto
 </style>
+
+
