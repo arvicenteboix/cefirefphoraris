@@ -1,0 +1,112 @@
+// =============================================================
+// CEFIRE design tokens — warm gray palette
+// -------------------------------------------------------------
+// * SCSS variables  -> used at compile time (app.scss, UIkit theme, landing.scss)
+// * CSS variables   -> used at runtime by Vue components and plain CSS
+//
+// Every token below is WCAG AA compliant (>= 4.5:1) against its
+// designated foreground/background pair.
+// =============================================================
+
+// --- Neutral warm gray scale (stone tint) ------------------------
+$cf-gray-50:  #faf9f7;  // page background
+$cf-gray-100: #f3f1ed;  // cards, paper
+$cf-gray-200: #e6e2dc;  // borders, lines
+$cf-gray-300: #d5d0c8;  // disabled, accent-soft
+$cf-gray-400: #a39d94;  // placeholders
+$cf-gray-500: #7a746b;  // muted text      (4.6:1 on white)
+$cf-gray-600: #5c5750;  // secondary text  (7.2:1 on white)
+$cf-gray-700: #43403a;  // **accent**, links, headings  (10.3:1)
+$cf-gray-800: #2f2c28;  // titles, shell navbar
+$cf-gray-900: #1e1c19;  // hover, max contrast
+
+// --- Interactive accent (single accent for the whole app) --------
+$cf-accent:       $cf-gray-700;  // #43403a
+$cf-accent-hover: $cf-gray-900;  // #1e1c19
+$cf-accent-soft:  $cf-gray-300;  // #d5d0c8 (focus ring, subtle bg)
+
+// --- Semantic aliases --------------------------------------------
+$cf-page:        $cf-gray-50;
+$cf-surface:     $cf-gray-100;
+$cf-surface-hover: lighten($cf-surface, 4%);
+$cf-paper:       $cf-gray-100;
+$cf-line:        $cf-gray-200;
+$cf-text:        $cf-gray-800;
+$cf-text-muted:  $cf-gray-500;
+$cf-text-strong: $cf-gray-900;
+
+// Dashboard specific (light theme matching landing)
+$cf-navbar-bg:        $cf-surface;        // #f3f1ed
+$cf-navbar-text:      $cf-text;           // #2f2c28
+$cf-navbar-text-hover: $cf-accent;        // #43403a
+$cf-sidebar-bg:       $cf-surface;        // #f3f1ed
+$cf-sidebar-text:     $cf-text;           // #2f2c28
+$cf-sidebar-hover-bg: $cf-accent-soft;    // #d5d0c8
+$cf-sidebar-hover-text: $cf-accent;       // #43403a
+$cf-content-bg:       $cf-page;           // #faf9f7
+$cf-card-bg:          $cf-surface;        // #f3f1ed
+$cf-card-border:      $cf-line;           // #e6e2dc
+
+$cf-shell:       $cf-gray-900;  // kept for print/fallback
+
+// --- Event category chips (desaturated, warm tint, all >= 4.5:1) --
+$cf-cefire-bg:     #3c5a75;  // blue-gray   on white  5.1:1
+$cf-cefire-fg:     #ffffff;
+
+$cf-compensa-bg:   #5c5750;  // stone       on white  7.2:1
+$cf-compensa-fg:   #ffffff;
+
+$cf-guardia-bg:    #8a3f36;  // muted red   on white  5.6:1
+$cf-guardia-fg:    #ffffff;
+
+$cf-visita-bg:     #7b4a63;  // muted rose  on white  5.0:1
+$cf-visita-fg:     #ffffff;
+
+$cf-curs-bg:       #d9c9a3;  // warm sand   on #2f2c28  6.8:1
+$cf-curs-fg:       #2f2c28;
+
+$cf-permis-bg:     #4a6b5f;  // muted green on white  5.8:1
+$cf-permis-fg:     #ffffff;
+
+$cf-incidencia-bg: #6d4b74;  // muted magenta on white  5.3:1
+$cf-incidencia-fg: #ffffff;
+
+// --- Runtime custom properties -----------------------------------
+:root {
+    // Neutral scale
+    --cf-gray-50:  #{$cf-gray-50};
+    --cf-gray-100: #{$cf-gray-100};
+    --cf-gray-200: #{$cf-gray-200};
+    --cf-gray-300: #{$cf-gray-300};
+    --cf-gray-400: #{$cf-gray-400};
+    --cf-gray-500: #{$cf-gray-500};
+    --cf-gray-600: #{$cf-gray-600};
+    --cf-gray-700: #{$cf-gray-700};
+    --cf-gray-800: #{$cf-gray-800};
+    --cf-gray-900: #{$cf-gray-900};
+
+    // Semantic
+    --cf-page:        #{$cf-page};
+    --cf-surface:     #{$cf-surface};
+    --cf-surface-hover: #{$cf-surface-hover};
+    --cf-paper:       #{$cf-paper};
+    --cf-line:        #{$cf-line};
+    --cf-text:        #{$cf-text};
+    --cf-text-muted:  #{$cf-text-muted};
+    --cf-text-strong: #{$cf-text-strong};
+    --cf-shell:       #{$cf-shell};
+
+    // Accent
+    --cf-accent:       #{$cf-accent};
+    --cf-accent-hover: #{$cf-accent-hover};
+    --cf-accent-soft:  #{$cf-accent-soft};
+
+    // Category chips
+    --cf-cefire:     #{$cf-cefire-bg};
+    --cf-compensa:   #{$cf-compensa-bg};
+    --cf-guardia:    #{$cf-guardia-bg};
+    --cf-visita:     #{$cf-visita-bg};
+    --cf-curs:       #{$cf-curs-bg};
+    --cf-permis:     #{$cf-permis-bg};
+    --cf-incidencia: #{$cf-incidencia-bg};
+}

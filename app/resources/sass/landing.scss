@@ -1,0 +1,373 @@
+// =============================================================
+// Landing page — minimal stylesheet (no UIkit, no global app.css)
+// =============================================================
+
+@import "tokens";
+@import "icons";
+
+:root {
+    // Landing-specific: hero gradient stops
+    --landing-hero-from: var(--cf-gray-50);
+    --landing-hero-to:   var(--cf-gray-200);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--cf-text);
+    background-color: var(--cf-page);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--cf-accent);
+    text-decoration: none;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+    color: var(--cf-accent-hover);
+    text-decoration-color: var(--cf-accent-hover);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--cf-accent-soft);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// --- Hero ---------------------------------------------------------
+.landing-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--landing-hero-from) 0%, var(--landing-hero-to) 100%);
+    overflow: hidden;
+}
+
+// --- Psychedelic waves canvas — warm gray, very blurred ---
+#landing-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    opacity: 0.5;
+}
+
+.landing-hero::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 140%;
+    height: 120%;
+    background: radial-gradient(ellipse 60% 70% at 15% 20%, var(--cf-gray-200) 0%, transparent 60%),
+                radial-gradient(circle at 80% 85%, var(--cf-accent-soft) 0%, transparent 55%);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.landing-hero::after {
+    content: "";
+    position: absolute;
+    bottom: -5%;
+    right: -5%;
+    width: 120%;
+    height: 100%;
+    background: radial-gradient(circle at 85% 20%, rgba(var(--cf-accent), 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 30% 80%, rgba(#5c5750, 0.15) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.landing-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--cf-gray-300) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cf-gray-300) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.06;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 0%, transparent 70%);
+}
+
+.landing-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    max-width: 720px;
+}
+
+.landing-hero-label {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cf-accent);
+    margin-bottom: 1rem;
+}
+
+.landing-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--cf-text-strong);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+}
+
+.landing-hero-subtitle {
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    color: #ffffff;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.landing-hero-login {
+    margin-top: 1.5rem;
+}
+
+.landing-hero-login .uk-button {
+    color: var(--cf-accent);
+    font-weight: 500;
+}
+
+.landing-hero-login .uk-button:hover {
+    color: var(--cf-accent-hover);
+    background-color: transparent;
+}
+
+.landing-hero-login i {
+    font-size: 1em;
+}
+
+// --- Cards grid ---------------------------------------------------
+.landing-cards {
+    padding: 4rem 1.5rem;
+}
+
+.landing-cards-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.landing-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 959px) {
+    .landing-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .landing-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+// --- Effect04 card (preserved from original) ----------------------
+.landing-card {
+    --uismLinkDisplay: var(--smLinkDisplay, inline-flex);
+    display: var(--uismLinkDisplay);
+    color: var(--cf-text);
+    outline: solid 2px var(--cf-text);
+    position: relative;
+    transition-duration: 0.4s;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 140px;
+    background-color: var(--cf-paper);
+    border-radius: 8px;
+    text-decoration: none;
+    padding: 1.5rem;
+}
+
+.landing-card::before,
+.landing-card > span {
+    margin: 0 auto;
+    vertical-align: middle;
+    transition-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
+    transition-duration: 0.4s;
+}
+
+.landing-card > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.landing-card .card-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--cf-accent);
+    transition: color 0.4s cubic-bezier(0.86, 0, 0.07, 1), transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.landing-card .card-label {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.landing-card:hover {
+    background-color: var(--cf-accent-soft);
+    color: var(--cf-accent);
+    outline-color: var(--cf-accent);
+}
+
+.landing-card:hover .card-icon {
+    color: var(--cf-accent);
+    transform: translateX(-120%) scale(0.6);
+    opacity: 0;
+}
+
+.landing-card:hover .card-label {
+    transform: translateX(-120%) scale(0.6);
+    opacity: 0;
+}
+
+.landing-card::before {
+    content: attr(data-sm-link-text);
+    color: var(--cf-text);
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    -webkit-transform: translateX(150%) scale(0.6);
+    transform: translateX(150%) scale(0.6);
+    opacity: 0;
+    white-space: normal;
+    text-align: center;
+    padding: 0 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.landing-card:hover::before {
+    letter-spacing: 0.02em;
+    -webkit-transform: translateX(0) scale(1, 1);
+    transform: translateX(0) scale(1, 1);
+    opacity: 1;
+    color: var(--cf-accent);
+}
+
+.landing-card:focus-visible {
+    outline: 3px solid var(--cf-accent-soft);
+    outline-offset: 3px;
+}
+
+// --- Footer -------------------------------------------------------
+.landing-footer {
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--cf-line);
+    background-color: var(--cf-surface);
+    text-align: center;
+}
+
+.landing-footer p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--cf-text-muted);
+}
+
+.landing-footer a {
+    font-weight: 500;
+}
+
+// --- Abstract background animation keyframes -----------------------------------
+@keyframes cf-ball1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(60px, -40px) scale(1.1);
+    }
+    50% {
+        transform: translate(-40px, 60px) scale(0.95);
+    }
+    75% {
+        transform: translate(80px, 70px) scale(1.05);
+    }
+    100% {
+        transform: translate(-60px, -20px) scale(1);
+    }
+}
+
+@keyframes cf-ball2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(-70px, 30px) scale(1.05);
+    }
+    50% {
+        transform: translate(50px, -50px) scale(0.9);
+    }
+    75% {
+        transform: translate(-60px, -80px) scale(1.1);
+    }
+    100% {
+        transform: translate(40px, 50px) scale(1);
+    }
+}
+
+// --- Reduced motion -----------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+    .landing-card,
+    .landing-card::before,
+    .landing-card .card-icon,
+    .landing-card .card-label {
+        transition-duration: 0.01ms !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+// --- Print --------------------------------------------------------
+@media print {
+    .landing-hero::before,
+    .landing-hero::after,
+    .landing-hero-grid {
+        display: none;
+    }
+    .landing-hero {
+        background: none;
+        min-height: auto;
+        padding: 2rem 1.5rem;
+    }
+}

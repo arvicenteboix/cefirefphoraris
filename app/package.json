@@ -1,0 +1,31 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue2": "^2.3.4",
+        "laravel-vite-plugin": "^2.0.0",
+        "sass": "^1.77.6",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^6.5.2",
+        "@ivanv/vue-collapse-transition": "^1.0.2",
+        "axios": "^1.7.2",
+        "chart.js": "^2.9.4",
+        "jquery": "^4.1.0",
+        "pdfmake": "^0.2.10",
+        "pusher-js": "^8.4.1",
+        "uikit": "^3.21.5",
+        "v-calendar": "^2.4.1",
+        "vue": "^2.7.16",
+        "vue-chartjs": "^3.5.1",
+        "vue-simple-calendar": "^5.0.1",
+        "vue-toastification": "^1.7.8",
+        "vue2-timepicker": "^1.1.6",
+        "vuejs-datepicker": "^1.6.2"
+    }
+}

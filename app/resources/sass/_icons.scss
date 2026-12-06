@@ -1,0 +1,138 @@
+// =============================================================
+// FontAwesome 6 Free subset — only the 22 icons actually used
+// Extracted from @fortawesome/fontawesome-free/css/fontawesome.min.css
+// =============================================================
+
+:root {
+    --fa-style-family-classic: "Font Awesome 6 Free";
+    --fa-style-family-brands: "Font Awesome 6 Brands";
+    --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free";
+    --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+}
+
+@font-face {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    src: url("../webfonts/fa-solid-900.woff2") format("woff2"),
+         url("../webfonts/fa-solid-900.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Font Awesome 6 Brands";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../webfonts/fa-brands-400.woff2") format("woff2"),
+         url("../webfonts/fa-brands-400.ttf") format("truetype");
+}
+
+.fa,
+.fas,
+.far,
+.fa-solid,
+.fa-regular {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    display: var(--fa-display, inline-block);
+    font-style: normal;
+    font-variant: normal;
+    line-height: 1;
+    text-rendering: auto;
+    font-family: var(--fa-style-family, "Font Awesome 6 Free");
+    font-weight: var(--fa-style, 900);
+}
+
+.fab,
+.fa-brands {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    display: var(--fa-display, inline-block);
+    font-style: normal;
+    font-variant: normal;
+    line-height: 1;
+    text-rendering: auto;
+    font-family: var(--fa-style-family-brands, "Font Awesome 6 Brands");
+    font-weight: 400;
+}
+
+.fa::before,
+.fas::before,
+.fa-solid::before,
+.fa-regular::before,
+.fa-brands::before {
+    content: var(--fa);
+}
+
+.fa-solid,
+.fas {
+    font-weight: 900;
+}
+
+.fa-brands,
+.fab {
+    font-weight: 400;
+}
+
+// --- Size utilities ---
+.fa-2x { font-size: 2em; }
+.fa-3x { font-size: 3em; }
+.fa-6x { font-size: 6em; }
+
+// --- Icons used in the application (22 total) ---
+.fa-graduation-cap { --fa: "\f19d"; }
+.fa-mortar-board { --fa: "\f19d"; }
+
+.fa-check { --fa: "\f00c"; }
+
+.fa-school { --fa: "\f549"; }
+
+.fa-microsoft { --fa: "\f3ca"; }
+
+.fa-file { --fa: "\f15b"; }
+
+.fa-gears { --fa: "\f085"; }
+.fa-cogs { --fa: "\f085"; }
+.fa-cog { --fa: "\f013"; }
+
+.fa-user-check { --fa: "\f4fc"; }
+
+.fa-chalkboard-teacher { --fa: "\f51c"; }
+.fa-chalkboard-user { --fa: "\f51c"; }
+
+.fa-dog { --fa: "\f6d3"; }
+
+.fa-umbrella-beach { --fa: "\f5ca"; }
+
+.fa-moon { --fa: "\f186"; }
+
+.fa-sun { --fa: "\f185"; }
+
+.fa-times { --fa: "\f00d"; }
+
+.fa-exclamation-circle { --fa: "\f06a"; }
+
+.fa-file-pdf { --fa: "\f1c1"; }
+
+.fa-user-clock { --fa: "\f4fd"; }
+
+.fa-bed-pulse { --fa: "\f487"; }
+.fa-right-to-bracket { --fa: "\f2f5"; }
+.fa-sign-in-alt { --fa: "\f2f5"; }
+
+.fa-server { --fa: "\f233"; }
+
+.fa-mobile-screen-button { --fa: "\f3cd"; }
+
+.fa-pen { --fa: "\f304"; }
+
+.fa-tasks { --fa: "\f0ae"; }
+
+.fa-signature { --fa: "\f5b4"; }
+
+.fa-utensils { --fa: "\f2e7"; }
+
+.fa-file-excel { --fa: "\f1c3"; }
+
+.fa-book { --fa: "\f02d"; }

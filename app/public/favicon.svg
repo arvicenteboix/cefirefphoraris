@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="CEFIRE">
+  <title>CEFIRE</title>
+  <!-- Background circle with warm gray -->
+  <circle cx="16" cy="16" r="15" fill="#43403a"/>
+  <!-- Book icon in cream/white -->
+  <path fill="#faf9f7" d="M6 6v20h20V10h-6v16H6zm2 2h12v12H8V8zm14-2v20H20V6h0z"/>
+  <!-- "C" initial for CEFIRE -->
+  <text x="16" y="22" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#faf9f7" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
