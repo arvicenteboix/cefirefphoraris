@@ -154,8 +154,19 @@ class permisController extends Controller
      */
     public function download(Request $request)
     {
+        // Obtener el parámetro arxiu (puede venir como string JSON o path directo)
+        $arxiu = $request->input('arxiu');
+        
+        // Si es un string JSON, extraer el path
+        if (is_string($arxiu) && str_starts_with(trim($arxiu), '{')) {
+            $decoded = json_decode($arxiu, true);
+            if (json_last_error() === JSON_ERROR_NONE && isset($decoded['path'])) {
+                $arxiu = $decoded['path'];
+            }
+        }
+        
         // Normalizar path: reemplazar barras invertidas de Windows por barras normales
-        $arxiu = str_replace('\\', '/', $request->arxiu);
+        $arxiu = str_replace('\\', '/', $arxiu);
         $path = storage_path($arxiu);
 
         if (!file_exists($path)) {
