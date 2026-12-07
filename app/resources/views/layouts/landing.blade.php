@@ -55,75 +55,73 @@
     <div id="login-modal-backdrop" class="login-backdrop" style="display: none;"></div>
 
     <div id="login-modal" class="uk-flex-top" style="display: none;">
-        <div class="uk-modal-dialog uk-modal-body uk-card uk-card-default uk-card-body" style="max-width: 420px; background-color: var(--cf-paper); border-radius: 12px; box-shadow: 0 24px 48px rgba(30, 28, 25, 0.18);">
-            <button class="uk-modal-close-default" type="button" data-action="close-login"></button>
+        <div class="login-modal-card" style="max-width: 440px; background-color: var(--cf-paper); border-radius: 16px; box-shadow: 0 24px 48px rgba(30, 28, 25, 0.18);">
+            <button class="login-modal-close" type="button" data-action="close-login" aria-key="Tancar">
+                <i class="fa-solid fa-xmark" style="font-size: 1.125rem; color: var(--cf-text-muted);"></i>
+            </button>
             
-            <div class="uk-text-center uk-margin-bottom">
-                <div class="uk-inline uk-margin-bottom" style="width: 56px; height: 56px; background: var(--cf-accent-soft); border-radius: 12px;">
+            <div class="login-modal-header uk-text-center uk-margin-bottom">
+                <div class="login-modal-avatar" style="width: 64px; height: 64px; background: var(--cf-accent-soft); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
                     <i class="fa-solid fa-lock" style="font-size: 1.75rem; color: var(--cf-accent);"></i>
                 </div>
-                <h2 class="uk-modal-title" style="font-size: 1.5rem; font-weight: 700; color: var(--cf-text-strong); margin: 0.5rem 0 0.25rem; letter-spacing: -0.02em;">Inicia sessió</h2>
-                <p style="color: var(--cf-text-muted); font-size: 0.9rem; margin: 0;">Accedeix a la intranet del CEFIRE FP</p>
+                <h2 class="uk-modal-title" style="font-size: 1.5rem; font-weight: 700; color: var(--cf-text-strong); margin: 0 0 0.25rem; letter-spacing: -0.02em;">Inicia sessió</h2>
+                <p style="color: var(--cf-text-muted); font-size: 0.95rem; margin: 0;">Accedeix a la intranet del CEFIRE FP</p>
             </div>
 
             <form method="POST" action="{{ route('login') }}" class="uk-form-stacked" id="login-form">
                 @csrf
                 <div class="uk-margin">
-                    <label for="email" class="uk-form-label" style="font-weight: 500; color: var(--cf-text);">{{ __('E-Mail Address') }}</label>
+                    <label for="email" class="uk-form-label" style="font-weight: 600; color: var(--cf-text); font-size: 0.95rem;">{{ __('E-Mail Address') }}</label>
                     <div class="uk-form-controls">
                         <div class="uk-inline" style="width: 100%;">
-                            <span class="uk-form-icon" uk-icon="icon: mail; ratio: 1.4" style="color: var(--cf-text-muted);"></span>
-                            <input class="uk-input @error('email') uk-form-danger @enderror" 
+                            <span class="uk-form-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                            <input class="uk-input @error('email') uk-form-danger @enderror login-input" 
                                    name="email" id="email" type="email"
                                    value="{{ old('email') }}" required autocomplete="email" autofocus
-                                   style="padding-left: 40px; border-radius: 8px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.15s ease, box-shadow 0.15s ease;">
+                                   style="padding-left: 48px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem;">
                         </div>
                         @error('email')
-                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.35rem; display: block;">{{ $message }}</span>
+                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.4rem; display: block;">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
 
                 <div class="uk-margin">
-                    <label for="password" class="uk-form-label" style="font-weight: 500; color: var(--cf-text);">{{ __('Password') }}</label>
+                    <label for="password" class="uk-form-label" style="font-weight: 600; color: var(--cf-text); font-size: 0.95rem;">{{ __('Password') }}</label>
                     <div class="uk-form-controls">
                         <div class="uk-inline" style="width: 100%;">
-                            <span class="uk-form-icon" uk-icon="icon: lock; ratio: 1.4" style="color: var(--cf-text-muted);"></span>
+                            <span class="uk-form-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
                             <input id="password" type="password"
-                                   class="uk-input @error('password') uk-form-danger @enderror" name="password" required
+                                   class="uk-input @error('password') uk-form-danger @enderror login-input" name="password" required
                                    autocomplete="current-password"
-                                   style="padding-left: 40px; border-radius: 8px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.15s ease, box-shadow 0.15s ease;">
+                                   style="padding-left: 48px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem;">
                         </div>
                         @error('password')
-                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.35rem; display: block;">{{ $message }}</span>
+                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.4rem; display: block;">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
 
-                <div class="uk-margin" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                <div class="uk-margin" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
                     <div class="uk-form-controls">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                            <input class="uk-checkbox" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} style="accent-color: var(--cf-accent);">
-                            <span style="color: var(--cf-text); font-size: 0.9rem;">{{ __('Remember Me') }}</span>
+                        <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+                            <input class="uk-checkbox" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} style="accent-color: var(--cf-accent); width: 1.125rem; height: 1.125rem;">
+                            <span style="color: var(--cf-text); font-size: 0.95rem;">{{ __('Remember Me') }}</span>
                         </label>
                     </div>
                     @if (Route::has('password.request'))
-                        <a class="uk-button uk-button-text uk-button-small" href="{{ route('password.request') }}" style="color: var(--cf-accent); font-weight: 500;">
+                        <a class="uk-button uk-button-text uk-button-small" href="{{ route('password.request') }}" style="color: var(--cf-accent); font-weight: 500; font-size: 0.9rem;">
                             {{ __('Forgot Your Password?') }}
                         </a>
                     @endif
                 </div>
 
                 <div class="uk-margin-top">
-                    <button type="submit" class="uk-button uk-button-primary" style="width: 100%; padding: 0.875rem; font-size: 1rem; font-weight: 600; border-radius: 8px; background-color: var(--cf-accent); border-color: var(--cf-accent); color: white; transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;">
+                    <button type="submit" class="uk-button uk-button-primary login-submit" style="width: 100%; padding: 1rem; font-size: 1.05rem; font-weight: 600; border-radius: 10px; background-color: var(--cf-accent); border-color: var(--cf-accent); color: white; transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease; min-height: 52px;">
                         {{ __('Log In') }}
                     </button>
                 </div>
             </form>
-
-            <p class="uk-text-center uk-text-small uk-text-muted uk-margin-top" style="font-size: 0.8rem;">
-                CEFIRE Formació Professional &copy; {{ date('Y') }}
-            </p>
         </div>
     </div>
 

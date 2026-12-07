@@ -296,10 +296,10 @@ img {
     inset: 0;
     z-index: 1050;
     background: rgba(30, 28, 25, 0.55);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: none;
 }
 
@@ -311,11 +311,15 @@ img {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.96);
+    transform: translate(-50%, -50%) scale(0.9);
     z-index: 1060;
     opacity: 0;
-    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: none;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
 }
 
 #login-modal.show {
@@ -323,25 +327,105 @@ img {
     transform: translate(-50%, -50%) scale(1);
 }
 
-#login-modal .uk-modal-close-default {
+.login-modal-card {
+    background-color: var(--cf-paper);
+    border-radius: 16px;
+    box-shadow: 0 24px 48px rgba(30, 28, 25, 0.18);
+    padding: 2rem 1.75rem;
+    position: relative;
+    border: 1px solid var(--cf-line);
+}
+
+.login-modal-close {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    z-index: 1;
+    top: 1.125rem;
+    right: 1.125rem;
+    z-index: 2;
     background: none;
     border: none;
     color: var(--cf-text-muted);
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     line-height: 1;
     cursor: pointer;
-    padding: 0.25rem;
-    border-radius: 4px;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-#login-modal .uk-modal-close-default:hover {
+.login-modal-close:hover {
     color: var(--cf-text-strong);
     background-color: var(--cf-accent-soft);
+    transform: rotate(90deg);
+}
+
+.login-modal-close:active {
+    transform: scale(0.95);
+}
+
+.login-modal-header {
+    margin-bottom: 1.75rem;
+}
+
+.login-modal-avatar {
+    margin-bottom: 1rem;
+}
+
+.login-modal-header .uk-modal-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: var(--cf-text-strong);
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.login-modal-header p {
+    color: var(--cf-text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.login-input {
+    min-height: 56px;
+    font-size: 1rem;
+    padding-left: 48px !important;
+    border-radius: 10px;
+    border-color: var(--cf-line);
+    background: var(--cf-page);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input:focus {
+    border-color: var(--cf-accent);
+    box-shadow: 0 0 0 4px var(--cf-accent-soft);
+    outline: none;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background-color: var(--cf-accent);
+    border-color: var(--cf-accent);
+    color: white;
+    min-height: 56px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.login-submit:hover {
+    background-color: var(--cf-accent-hover);
+    border-color: var(--cf-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30, 28, 25, 0.2);
+}
+
+.login-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(30, 28, 25, 0.15);
 }
 
 // --- Footer -------------------------------------------------------
