@@ -73,12 +73,12 @@
                 <div class="uk-margin">
                     <label for="email" class="uk-form-label" style="font-weight: 600; color: var(--cf-text); font-size: 0.95rem;">{{ __('E-Mail Address') }}</label>
                     <div class="uk-form-controls">
-                        <div class="uk-inline" style="width: 100%;">
-                            <span class="uk-form-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <div class="uk-inline login-input-wrapper" style="width: 100%; position: relative;">
+                            <span class="uk-form-icon login-input-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
                             <input class="uk-input @error('email') uk-form-danger @enderror login-input" 
                                    name="email" id="email" type="email"
                                    value="{{ old('email') }}" required autocomplete="email" autofocus
-                                   style="padding-left: 48px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem;">
+                                   style="width: 100%; padding: 5px 10px 5px 38px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem; box-sizing: border-box;">
                         </div>
                         @error('email')
                         <span class="uk-text-danger uk-text-small" style="margin-top: 0.4rem; display: block;">{{ $message }}</span>
@@ -89,12 +89,12 @@
                 <div class="uk-margin">
                     <label for="password" class="uk-form-label" style="font-weight: 600; color: var(--cf-text); font-size: 0.95rem;">{{ __('Password') }}</label>
                     <div class="uk-form-controls">
-                        <div class="uk-inline" style="width: 100%;">
-                            <span class="uk-form-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                        <div class="uk-inline login-input-wrapper" style="width: 100%; position: relative;">
+                            <span class="uk-form-icon login-input-icon" style="color: var(--cf-text-muted); font-size: 1.125rem;"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
                             <input id="password" type="password"
                                    class="uk-input @error('password') uk-form-danger @enderror login-input" name="password" required
                                    autocomplete="current-password"
-                                   style="padding-left: 48px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem;">
+                                   style="width: 100%; padding: 5px 10px 5px 38px; border-radius: 10px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.2s ease, box-shadow 0.2s ease; min-height: 52px; font-size: 1rem; box-sizing: border-box;">
                         </div>
                         @error('password')
                         <span class="uk-text-danger uk-text-small" style="margin-top: 0.4rem; display: block;">{{ $message }}</span>
@@ -151,7 +151,11 @@
             function closeModal() {
                 backdrop.classList.remove('show');
                 modal.classList.remove('show');
-                modal.style.display = 'none';
+                // Esperar a que termine la transición antes de ocultar completamente
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    backdrop.style.display = 'none';
+                }, 300);
                 document.body.style.overflow = '';
                 // reset form
                 form.reset();

@@ -390,11 +390,33 @@ img {
 .login-input {
     min-height: 56px;
     font-size: 1rem;
-    padding-left: 48px !important;
+    padding-left: 38px !important;
     border-radius: 10px;
     border-color: var(--cf-line);
     background: var(--cf-page);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.login-input:focus {
+    border-color: var(--cf-accent);
+    box-shadow: 0 0 0 4px var(--cf-accent-soft);
+    outline: none;
+}
+
+// Icono dentro del input (posicionado absolutamente)
+.login-input-wrapper {
+    position: relative;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    pointer-events: none;
 }
 
 .login-input:focus {
