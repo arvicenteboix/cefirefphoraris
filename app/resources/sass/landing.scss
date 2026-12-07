@@ -290,6 +290,60 @@ img {
     outline-offset: 3px;
 }
 
+// --- Login Modal (vanilla JS) -------------------------------------
+.login-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(30, 28, 25, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    display: none;
+}
+
+.login-backdrop.show {
+    opacity: 1;
+}
+
+#login-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.96);
+    z-index: 1060;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: none;
+}
+
+#login-modal.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#login-modal .uk-modal-close-default {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    background: none;
+    border: none;
+    color: var(--cf-text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+#login-modal .uk-modal-close-default:hover {
+    color: var(--cf-text-strong);
+    background-color: var(--cf-accent-soft);
+}
+
 // --- Footer -------------------------------------------------------
 .landing-footer {
     padding: 2rem 1.5rem;
@@ -370,4 +424,81 @@ img {
         min-height: auto;
         padding: 2rem 1.5rem;
     }
+}
+
+// --- Login Modal Styles -------------------------------------------
+.uk-modal {
+    background: rgba(30, 28, 25, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.uk-modal-dialog {
+    animation: cf-modal-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cf-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uk-modal-dialog {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+// Modal input focus states
+.uk-modal .uk-input:focus {
+    border-color: var(--cf-accent);
+    box-shadow: 0 0 0 3px var(--cf-accent-soft);
+    outline: none;
+}
+
+.uk-modal .uk-input::placeholder {
+    color: var(--cf-gray-400);
+}
+
+// Modal button hover/active
+.uk-modal .uk-button-primary:hover {
+    background-color: var(--cf-accent-hover) !important;
+    border-color: var(--cf-accent-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30, 28, 25, 0.25);
+}
+
+.uk-modal .uk-button-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(30, 28, 25, 0.2);
+}
+
+.uk-modal .uk-button-text:hover {
+    color: var(--cf-accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+// Landing hero login button
+.landing-hero-login .uk-button {
+    color: var(--cf-accent);
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+}
+
+.landing-hero-login .uk-button:hover {
+    color: var(--cf-accent-hover);
+    background-color: var(--cf-accent-soft);
+}
+
+.landing-hero-login .uk-button:focus-visible {
+    outline: 2px solid var(--cf-accent-soft);
+    outline-offset: 2px;
 }

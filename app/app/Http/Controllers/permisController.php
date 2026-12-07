@@ -158,7 +158,7 @@ class permisController extends Controller
     {
         // Obtener el parámetro arxiu (puede venir como string JSON o path directo)
         $arxiu = $request->input('arxiu');
-        
+
         // Si es un string JSON, extraer el path
         if (is_string($arxiu) && str_starts_with(trim($arxiu), '{')) {
             $decoded = json_decode($arxiu, true);
@@ -166,19 +166,38 @@ class permisController extends Controller
                 $arxiu = $decoded['path'];
             }
         }
-        
+
         if (!is_string($arxiu) || trim($arxiu) === '') {
             abort(400, 'Parámetro arxiu inválido.');
         }
-        
+
         // Normalizar path: reemplazar barras invertidas de Windows por barras normales
         $arxiu = ltrim(str_replace('\\', '/', trim($arxiu)), '/');
-        
-        if (!Storage::disk('local')->exists($arxiu)) {
-            abort(404, 'Archivo no encontrado: ' . $arxiu);
+
+        // Evitar path traversal
+        if (str_contains($arxiu, '..')) {
+            abort(400, 'Ruta de archivo inválida.');
         }
-        
-        return Storage::disk('local')->download($arxiu, 'permis.pdf', [
+
+        $candidates = [
+            storage_path('app/private/' . $arxiu),
+            storage_path('app/' . $arxiu),
+            storage_path('app/public/' . $arxiu),
+        ];
+
+        $fullPath = null;
+        foreach ($candidates as $candidate) {
+            if (is_file($candidate)) {
+                $fullPath = $candidate;
+                break;
+            }
+        }
+
+        if ($fullPath === null) {
+            abort(404, 'Archivo no encontrado: ' . $arxiu . ' (buscado en: ' . implode(', ', $candidates) . ')');
+        }
+
+        return response()->download($fullPath, 'permis.pdf', [
             'Content-Type' => 'application/pdf',
         ]);
     }

@@ -25,7 +25,7 @@
                 A continuació teniu els enllaços per accedir als diferents recursos.
             </p>
             <p class="landing-hero-login">
-                <a href="{{ route('login') }}" class="uk-button uk-button-text uk-button-small">
+                <a href="#" class="uk-button uk-button-text uk-button-small" data-action="open-login">
                     <i class="fa-solid fa-right-to-bracket uk-margin-small-right" aria-hidden="true"></i>
                     Inicia sessió
                 </a>
@@ -51,7 +51,202 @@
 
     @stack('scripts')
 
+    <!-- Login Modal -->
+    <div id="login-modal-backdrop" class="login-backdrop" style="display: none;"></div>
+
+    <div id="login-modal" class="uk-flex-top" style="display: none;">
+        <div class="uk-modal-dialog uk-modal-body uk-card uk-card-default uk-card-body" style="max-width: 420px; background-color: var(--cf-paper); border-radius: 12px; box-shadow: 0 24px 48px rgba(30, 28, 25, 0.18);">
+            <button class="uk-modal-close-default" type="button" data-action="close-login"></button>
+            
+            <div class="uk-text-center uk-margin-bottom">
+                <div class="uk-inline uk-margin-bottom" style="width: 56px; height: 56px; background: var(--cf-accent-soft); border-radius: 12px;">
+                    <i class="fa-solid fa-lock" style="font-size: 1.75rem; color: var(--cf-accent);"></i>
+                </div>
+                <h2 class="uk-modal-title" style="font-size: 1.5rem; font-weight: 700; color: var(--cf-text-strong); margin: 0.5rem 0 0.25rem; letter-spacing: -0.02em;">Inicia sessió</h2>
+                <p style="color: var(--cf-text-muted); font-size: 0.9rem; margin: 0;">Accedeix a la intranet del CEFIRE FP</p>
+            </div>
+
+            <form method="POST" action="{{ route('login') }}" class="uk-form-stacked" id="login-form">
+                @csrf
+                <div class="uk-margin">
+                    <label for="email" class="uk-form-label" style="font-weight: 500; color: var(--cf-text);">{{ __('E-Mail Address') }}</label>
+                    <div class="uk-form-controls">
+                        <div class="uk-inline" style="width: 100%;">
+                            <span class="uk-form-icon" uk-icon="icon: mail; ratio: 1.4" style="color: var(--cf-text-muted);"></span>
+                            <input class="uk-input @error('email') uk-form-danger @enderror" 
+                                   name="email" id="email" type="email"
+                                   value="{{ old('email') }}" required autocomplete="email" autofocus
+                                   style="padding-left: 40px; border-radius: 8px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.15s ease, box-shadow 0.15s ease;">
+                        </div>
+                        @error('email')
+                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.35rem; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <label for="password" class="uk-form-label" style="font-weight: 500; color: var(--cf-text);">{{ __('Password') }}</label>
+                    <div class="uk-form-controls">
+                        <div class="uk-inline" style="width: 100%;">
+                            <span class="uk-form-icon" uk-icon="icon: lock; ratio: 1.4" style="color: var(--cf-text-muted);"></span>
+                            <input id="password" type="password"
+                                   class="uk-input @error('password') uk-form-danger @enderror" name="password" required
+                                   autocomplete="current-password"
+                                   style="padding-left: 40px; border-radius: 8px; border-color: var(--cf-line); background: var(--cf-page); transition: border-color 0.15s ease, box-shadow 0.15s ease;">
+                        </div>
+                        @error('password')
+                        <span class="uk-text-danger uk-text-small" style="margin-top: 0.35rem; display: block;">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="uk-margin" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                    <div class="uk-form-controls">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input class="uk-checkbox" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} style="accent-color: var(--cf-accent);">
+                            <span style="color: var(--cf-text); font-size: 0.9rem;">{{ __('Remember Me') }}</span>
+                        </label>
+                    </div>
+                    @if (Route::has('password.request'))
+                        <a class="uk-button uk-button-text uk-button-small" href="{{ route('password.request') }}" style="color: var(--cf-accent); font-weight: 500;">
+                            {{ __('Forgot Your Password?') }}
+                        </a>
+                    @endif
+                </div>
+
+                <div class="uk-margin-top">
+                    <button type="submit" class="uk-button uk-button-primary" style="width: 100%; padding: 0.875rem; font-size: 1rem; font-weight: 600; border-radius: 8px; background-color: var(--cf-accent); border-color: var(--cf-accent); color: white; transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;">
+                        {{ __('Log In') }}
+                    </button>
+                </div>
+            </form>
+
+            <p class="uk-text-center uk-text-small uk-text-muted uk-margin-top" style="font-size: 0.8rem;">
+                CEFIRE Formació Professional &copy; {{ date('Y') }}
+            </p>
+        </div>
+    </div>
+
     <script>
+        // --- Login Modal Handler (vanilla JS, no UIkit JS dependency) ---
+        (function () {
+            const backdrop = document.getElementById('login-modal-backdrop');
+            const modal = document.getElementById('login-modal');
+            const form = document.getElementById('login-form');
+            const openBtn = document.querySelector('[data-action="open-login"]');
+            const closeBtn = document.querySelector('[data-action="close-login"]');
+
+            if (!backdrop || !modal || !form || !openBtn || !closeBtn) return;
+
+            function openModal() {
+                backdrop.style.display = 'block';
+                // pequeño timeout para permitir que el backdrop renderice antes de animar opacity
+                requestAnimationFrame(() => {
+                    backdrop.classList.add('show');
+                    modal.classList.add('show');
+                    modal.style.display = 'block';
+                });
+                document.body.style.overflow = 'hidden';
+                form.querySelector('#email')?.focus();
+            }
+
+            function closeModal() {
+                backdrop.classList.remove('show');
+                modal.classList.remove('show');
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+                // reset form
+                form.reset();
+                form.querySelectorAll('.uk-form-danger').forEach(el => el.classList.remove('uk-form-danger'));
+                form.querySelectorAll('.uk-text-danger').forEach(el => el.remove());
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Inicia sessió';
+                }
+            }
+
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal();
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+
+            backdrop.addEventListener('click', closeModal);
+
+            // Cerrar con tecla ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.style.display === 'block') {
+                    closeModal();
+                }
+            });
+
+            // Handle form submission with AJAX
+            form.addEventListener('submit', async function(e) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Entrant...';
+                    
+                    const formData = new FormData(form);
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        },
+                        credentials: 'same-origin'
+                    });
+
+                    if (response.redirected) {
+                        window.location.href = response.url;
+                        return;
+                    }
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                        } else {
+                            window.location.reload();
+                        }
+                    } else {
+                        const data = await response.json().catch(() => ({}));
+                        showErrors(data.errors || {});
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                } catch (err) {
+                    console.error('Login error:', err);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+
+            function showErrors(errors) {
+                form.querySelectorAll('.uk-form-danger').forEach(el => el.classList.remove('uk-form-danger'));
+                form.querySelectorAll('.uk-text-danger').forEach(el => el.remove());
+
+                Object.entries(errors).forEach(([field, messages]) => {
+                    const input = form.querySelector(`[name="${field}"]`);
+                    if (input) {
+                        input.classList.add('uk-form-danger');
+                        const errorDiv = document.createElement('span');
+                        errorDiv.className = 'uk-text-danger uk-text-small';
+                        errorDiv.style.cssText = 'margin-top: 0.35rem; display: block;';
+                        errorDiv.textContent = Array.isArray(messages) ? messages[0] : messages;
+                        input.parentNode.parentNode.appendChild(errorDiv);
+                    }
+                });
+            }
+        })();
+
+        // --- Psychedelic waves canvas ---
         (function () {
             const canvas = document.getElementById('landing-bg-canvas');
             if (!canvas) return;

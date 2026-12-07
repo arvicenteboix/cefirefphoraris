@@ -320,7 +320,7 @@ $linea: var(--cf-line)
         vertical-align: top
         line-height: 1.3em
         font-size: 0.9em
-        white-space: nowrap
+        white-space: normal
         display: block
         cursor: grab
         border: 1px solid $linea
