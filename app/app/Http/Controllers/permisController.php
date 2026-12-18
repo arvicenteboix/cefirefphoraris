@@ -59,6 +59,43 @@ class permisController extends Controller
     }
 
     /**
+     * Actualitza un permís existent (per exemple, per adjuntar el justificant posteriorment).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $dat = permis::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
+
+        $inici = $request->has('inici') ? $request->inici : $dat->inici;
+        $fi = $request->has('fi') ? $request->fi : $dat->fi;
+
+        if ($inici && $fi && strtotime($inici) > strtotime($fi)) {
+            abort(413, "Mmmm, estàs fent coses molt rares.");
+        }
+
+        if ($request->has('motiu')) {
+            $dat->motiu = $request->motiu;
+        }
+        if ($request->has('inici')) {
+            $dat->inici = $request->inici;
+        }
+        if ($request->has('fi')) {
+            $dat->fi = $request->fi;
+        }
+        if ($request->exists('arxiu')) {
+            $dat->arxiu = $request->arxiu ?: null;
+        }
+
+        $dat->save();
+        return $dat->toArray();
+    }
+
+    /**
      * Mostra l'element del curs entre dos dades donades pel request
      *
      * @param  \App\Models\permis  $permis

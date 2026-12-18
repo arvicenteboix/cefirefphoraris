@@ -141,11 +141,13 @@
             class="s-permis list-complete-item"
             :key="'perm' + perm.id"
             data-uk-tooltip="pos: right; animation: true; offset: 12;"
-            :title="'PERMÍS · '+perm.motiu"
+            :title="'PERMÍS · '+perm.motiu + (perm.arxiu ? '' : ' (Sense justificant, fes clic per adjuntar)')"
             :aria-label="'Permís: '+perm.motiu"
+            @click="obre_permis(perm)"
+            style="cursor: pointer;"
           >
-            <span @click="borra_par('permis', perm.id)" class="cerrar" />
-            <span @click="mira_arxiu('/'+perm.arxiu)" class="arxiu" />
+            <span @click.stop="borra_par('permis', perm.id)" class="cerrar" />
+            <span v-if="perm.arxiu" @click.stop="mira_arxiu('/'+perm.arxiu)" class="arxiu" />
           </div>
         </transition-group>
       </div>
@@ -280,7 +282,7 @@
     <!-- Permis modal -->
     <div :id="'permis-modal'+this._uid" uk-modal>
       <div class="uk-modal-dialog uk-modal-body">
-        <h3 class="uk-modal-title">Afegir permís</h3>
+        <h3 class="uk-modal-title">{{ editing_permis_id ? 'Editar permís / Adjuntar justificant' : 'Afegir permís' }}</h3>
         <fieldset class="uk-fieldset">
           <div class="uk-margin">
             <label class="uk-form-label" for="permis-input">Motiu</label>
@@ -374,6 +376,8 @@ export default {
       dia_mes: 0,
       arxiu_pujat: '',
       avis_pujada: "",
+      editing_permis_id: null,
+      permis_upload_init: false,
       act: 1,
       inici: "",
       fi: "",
@@ -444,13 +448,28 @@ export default {
         })
     },
     /**
-     * Pujada de l'arxiu del permís
+     * Pujada de l'arxiu del permís (alta o edició d'un permís existent)
      */
-    obre_permis(){
+    obre_permis(perm = null){
             const self = this;
             this.id = this._uid;
-            var bar = document.getElementById('js-progressbar');
-            UIkit.upload('#upload'+this.id, {
+            if (perm && perm.id) {
+                this.editing_permis_id = perm.id;
+                this.permis_i = perm.motiu || "";
+                this.inici = perm.inici ? String(perm.inici).slice(0, 5) : "";
+                this.fi = perm.fi ? String(perm.fi).slice(0, 5) : "";
+                this.arxiu_pujat = perm.arxiu || "";
+                this.avis_pujada = perm.arxiu ? "Ja hi ha un arxiu adjuntat (pots pujar-ne un altre per substituir-lo)" : "";
+            } else {
+                this.editing_permis_id = null;
+                this.permis_i = "";
+                this.arxiu_pujat = "";
+                this.avis_pujada = "";
+            }
+            if (!this.permis_upload_init) {
+                this.permis_upload_init = true;
+                var bar = document.getElementById('js-progressbar');
+                UIkit.upload('#upload'+this.id, {
                     url: 'upload_permis',
                     multiple: false,
                     name: 'arxiu',
@@ -513,6 +532,7 @@ export default {
                     }
 
                 });
+            }
         UIkit.modal('#permis-modal'+this._uid).show();
     },
     guarda_arxiu_pujat(a){
@@ -719,11 +739,6 @@ export default {
         inici="16:00:00";
         fi="20:00:00";
       }
-      // Validar que para permis se haya subido un archivo
-      if (desti=="permis" && (!this.arxiu_pujat || this.arxiu_pujat === "")) {
-        this.$toast.error("Cal pujar un justificant per al permís");
-        return;
-      }
       if (desti=="compensa"){
         var params = {
             data: data_db(this.data),
@@ -737,7 +752,7 @@ export default {
             inici: this.inici,
             fi: this.fi,
             motiu: this[varNom],
-            arxiu: this.arxiu_pujat
+            arxiu: this.arxiu_pujat ? this.arxiu_pujat : null
         };
       } else {
         var params = {
@@ -747,25 +762,44 @@ export default {
             motiu: this[varNom]
         };
       }
-      axios
-        .post(desti, params)
-        .then((res) => {
-          console.log(res);
-          if (res && res.data) {
-            if (Object.keys(this[desti] || []).length !== 0) {
-              this[desti].push(res.data);
-            } else {
-              this[desti] = [res.data];
+      if (desti === "permis" && this.editing_permis_id) {
+        const editId = this.editing_permis_id;
+        axios
+          .put("permis/" + editId, params)
+          .then((res) => {
+            if (res && res.data) {
+              const idx = (this.permis || []).findIndex((p) => p.id === editId);
+              if (idx !== -1) {
+                this.$set(this.permis, idx, res.data);
+              }
             }
-            if (res.data.msg !== null && res.data.msg !== undefined){
-                this.$toast.error(res.data.msg);
+          })
+          .catch((err) => {
+            console.error(err);
+            this.$toast.error(err.response?.data?.message || err.message);
+          });
+      } else {
+        axios
+          .post(desti, params)
+          .then((res) => {
+            console.log(res);
+            if (res && res.data) {
+              if (Object.keys(this[desti] || []).length !== 0) {
+                this[desti].push(res.data);
+              } else {
+                this[desti] = [res.data];
+              }
+              if (res.data.msg !== null && res.data.msg !== undefined){
+                  this.$toast.error(res.data.msg);
+              }
             }
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          this.$toast.error(err.response?.data?.message || err.message);
-        });
+          })
+          .catch((err) => {
+            console.error(err);
+            this.$toast.error(err.response?.data?.message || err.message);
+          });
+      }
+      this.editing_permis_id = null;
       this[varNom] = "";
       this.arxiu_pujat="";
       this.avis_pujada="";
