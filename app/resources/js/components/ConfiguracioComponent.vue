@@ -2,7 +2,7 @@
     <div class="uk-margin">
         <div class="uk-child-width-1-2@s uk-grid-match" uk-grid>
             <div>
-                <div class="uk-card uk-card-secondary uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">LDAP</h3>
                     <label class="uk-form-label" for="form-stacked-text">Introdueix la clau de netadmin del servidor
                         LliureX</label>
@@ -22,7 +22,7 @@
             </div>
 
             <div>
-                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">Comportament fitxatge</h3>
                     Habilitar des de l'aparell significa que al fitxar tant des de
                     l'ordinador com de l'aparell quedarà enregistrat amb l'hora que s'ha
@@ -40,7 +40,7 @@
             </div>
 
             <div>
-                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">Habilitar registre</h3>
                     Aquesta funció habilita el registre d'Assessors. Normalment ho has
                     d'habilitar al començament del curs per a que els nous assessors es
@@ -55,7 +55,7 @@
                 </div>
             </div>
             <div>
-                <div class="uk-card uk-card-secondary uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">Configuració compensacions</h3>
                     Limita el número de compensacions per dia que es poden agafar
                     <div class="uk-margin">
@@ -76,7 +76,7 @@
             </div>
 
             <div>
-                <div class="uk-card uk-card-secondary uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">Afegix minuts a borsa d'hores</h3>
                     Afegix minuts a una borsa per decisió de la direcció.
                     <div class="uk-margin">
@@ -100,7 +100,7 @@
             </div>
             <!-- reset tabla -->
             <div>
-                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body config-card">
                     <h3 class="uk-card-title">Reinicia taula de la borsa d'hores</h3>
                     Borra tots els minuts de la borsa de tots els participants i deixa el contador a 0.
                     <div class="uk-margin">
@@ -309,6 +309,20 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+.config-card
+  background-color: var(--cf-surface, #f3f1ed)
+  color: var(--cf-text-strong, #1e1c19)
+  border: 1px solid var(--cf-line, #e6e2dc)
+  .uk-card-title,
+  .uk-form-label,
+  label
+    color: var(--cf-text-strong, #1e1c19)
+  .uk-input,
+  .uk-select
+    background-color: #ffffff
+    color: var(--cf-text-strong, #1e1c19)
+    border-color: var(--cf-gray-300, #d5d0c8)
+
 .item
   border: 1px solid grey
   margin: 5px

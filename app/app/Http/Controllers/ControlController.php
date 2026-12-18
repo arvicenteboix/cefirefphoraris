@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\control;
 
 use Illuminate\Http\Request;
-
-
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 
@@ -48,6 +47,9 @@ class ControlController extends Controller
             $con->max_compensacions = $request->max_compensacions;
         }
         $con->save();
+        if (isset($request->registra) && app()->routesAreCached()) {
+            Artisan::call('route:clear');
+        }
         return "S'han actualitzat les dades";
     }
 

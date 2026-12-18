@@ -30,6 +30,14 @@
                     Inicia sessió
                 </a>
             </p>
+            @if (Route::has('register'))
+                <p class="landing-hero-login" style="margin-top: 0.5rem;">
+                    <a href="{{ route('register') }}" class="uk-button uk-button-text uk-button-small">
+                        <i class="fa-solid fa-user-plus uk-margin-small-right" aria-hidden="true"></i>
+                        Registra't
+                    </a>
+                </p>
+            @endif
         </div>
     </header>
 
